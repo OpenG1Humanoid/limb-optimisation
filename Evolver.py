@@ -1,6 +1,11 @@
-import copy
-import random
 import numpy
+
+GENE_CONTEXT = {
+    "alpha" : 0,
+    "p"     : 1,
+    "R"     : 2
+}
+P_CHOICES = (8, 16, 32)
 
 class Evolver:
     def __init__(self, tournamentSize, kFittest, mutationRate, sigma, areParamsDynamic, seed):
@@ -92,3 +97,16 @@ class Evolver:
             )
             return pop[i[numpy.argmax(fitnesses[i])]]
 
+
+
+def encodePopulation():
+    pass
+
+
+
+def initProgenitorGeneration(popSize, rng):
+    return rng.uniform(
+        low  = 0.0,
+        high = 1.0,
+        size = (popSize, 3)
+    )
